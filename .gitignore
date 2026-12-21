@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.DS_Store
+/cache/
+/outputs/
+/runs/
+/weights/
+*.pt
+*.pth
+*.safetensors
+!examples/fashion_w4a8.safetensors

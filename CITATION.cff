@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use CM-QAT, please cite the ICLR 2027 paper."
+title: "CM-QAT"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/b0-labs/cmqat"
+license: MIT
+authors:
+  - family-names: Mai
+    given-names: Phan Quoc Hung
+  - family-names: Doan
+    given-names: Luong
+  - family-names: Nguyen
+    given-names: Duc Hai
+  - family-names: Zhu
+    given-names: Bin
+  - family-names: Do
+    given-names: Tuan
+preferred-citation:
+  type: conference-paper
+  title: "Quantized One-Step Generative Modeling via Cell-Margin Quantization-Aware Training"
+  authors:
+    - family-names: Mai
+      given-names: Phan Quoc Hung
+    - family-names: Doan
+      given-names: Luong
+    - family-names: Nguyen
+      given-names: Duc Hai
+    - family-names: Zhu
+      given-names: Bin
+    - family-names: Do
+      given-names: Tuan
+  conference:
+    name: International Conference on Learning Representations
+  year: 2027
+  url: "https://openreview.net/forum?id=VseZJ6MGKd"
