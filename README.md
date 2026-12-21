@@ -4,7 +4,9 @@
 
 ICLR 2027 · Mai Phan Quoc Hung, Luong Doan, Duc Hai Nguyen, Bin Zhu, Tuan Do
 
-[Paper](https://openreview.net/pdf?id=VseZJ6MGKd) · [Weights](https://github.com/b0-labs/cmqat/releases/tag/v1.0.0) · [Quick start](#quick-start) · [Training](docs/training.md) · [Citation](#citation)
+[Paper](https://openreview.net/pdf?id=VseZJ6MGKd) · [Weights](https://github.com/b0-labs/cmqat/releases/tag/v1.0.1) · [Quick start](#quick-start) · [Training](docs/training.md) · [Citation](#citation) · [Licensing](#licensing)
+
+**Noncommercial use** · [PolyForm Noncommercial 1.0.0 for the original code](LICENSE) · [CC BY-NC 4.0 for the model weights](WEIGHTS-LICENSE.txt)
 
 CM-QAT trains a low-bit flow model to land in the same region of feature space as its full-precision teacher. On ImageNet-256, a single evaluation of the W3A8 student gives **5.04 FID**. The W8A8 student reaches **3.96 FID**, compared with **3.86** for the full-precision teacher.
 
@@ -44,20 +46,22 @@ The checkpoint uses one Heun integration step, which evaluates the field twice. 
 
 ### ImageNet weights
 
+B0 Labs offers its rights in the weights under [CC BY-NC 4.0](WEIGHTS-LICENSE.txt). For commercial licensing, contact B0 Labs.
+
 Each checkpoint generates class-conditioned 256 × 256 images with one MeanFlow SiT-L/2 evaluation. W3A8 means 3-bit weights and 8-bit activations on quantized projections. The table reports the paper's ImageNet results and the actual download sizes.
 
 | Download | MiB | FID ↓ | IS ↑ | Precision ↑ | Recall ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [W3A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.0/cmqat_w3a8.safetensors) | 180.6 | 5.04 | 250.77 | 82.11% | 41.89% |
-| [W4A4](https://github.com/b0-labs/cmqat/releases/download/v1.0.0/cmqat_w4a4.safetensors) | 234.8 | 5.99 | 242.13 | 78.06% | 43.84% |
-| [W4A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.0/cmqat_w4a8.safetensors) | 234.8 | 4.22 | 244.26 | 80.92% | 48.59% |
-| [W8A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.0/cmqat_w8a8.safetensors) | 451.9 | 3.96 | 246.06 | 81.60% | 49.18% |
+| [W3A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.1/cmqat_w3a8.safetensors) | 180.6 | 5.04 | 250.77 | 82.11% | 41.89% |
+| [W4A4](https://github.com/b0-labs/cmqat/releases/download/v1.0.1/cmqat_w4a4.safetensors) | 234.8 | 5.99 | 242.13 | 78.06% | 43.84% |
+| [W4A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.1/cmqat_w4a8.safetensors) | 234.8 | 4.22 | 244.26 | 80.92% | 48.59% |
+| [W8A8](https://github.com/b0-labs/cmqat/releases/download/v1.0.1/cmqat_w8a8.safetensors) | 451.9 | 3.96 | 246.06 | 81.60% | 49.18% |
 
 Start with W4A8. These commands download one checkpoint, check its SHA-256 digest and generate a golden retriever and a giant panda.
 
 ```bash
 mkdir -p weights
-curl -fL https://github.com/b0-labs/cmqat/releases/download/v1.0.0/cmqat_w4a8.safetensors \
+curl -fL https://github.com/b0-labs/cmqat/releases/download/v1.0.1/cmqat_w4a8.safetensors \
   -o weights/cmqat_w4a8.safetensors
 grep 'cmqat_w4a8.safetensors$' SHA256SUMS | (cd weights && sha256sum -c -)
 python -m cmqat.sample --labels 207 388 --columns 2 --seed 5678
@@ -68,7 +72,7 @@ Open `outputs/imagenet.png`. The first run downloads the [Stable Diffusion VAE](
 For other checkpoints, use the links above or download all four with the [GitHub CLI](https://cli.github.com/).
 
 ```bash
-gh release download v1.0.0 --repo b0-labs/cmqat --pattern '*.safetensors' --dir weights --skip-existing
+gh release download v1.0.1 --repo b0-labs/cmqat --pattern '*.safetensors' --dir weights --skip-existing
 (cd weights && sha256sum -c ../SHA256SUMS)
 python -m cmqat.sample --weights weights/cmqat_w8a8.safetensors \
   --count 10 --columns 2 --seed 5678 --output outputs/w8a8.png
@@ -106,6 +110,14 @@ If you use the code or weights, please cite the [ICLR 2027 paper](https://openre
 }
 ```
 
-## Acknowledgments and license
+## Licensing
 
-The original CM-QAT code is released under the [MIT license](LICENSE). The SiT implementation builds on [MeanFlow](https://github.com/zhuyu-cs/MeanFlow) ([license](licenses/MeanFlow.txt)). The Fashion-MNIST U-Net adapts [TorchCFM](https://github.com/atong01/conditional-flow-matching) ([license](licenses/TorchCFM.txt)) and [guided-diffusion](https://github.com/openai/guided-diffusion) ([license](licenses/GuidedDiffusion.txt)). The code license does not grant additional rights to the weights, figures or external models.
+**Code.** Starting with v1.0.1, B0 Labs offers its original CM-QAT code under the [PolyForm Noncommercial License 1.0.0](LICENSE). The license permits noncommercial use and expressly permits use by the institutions listed in its Noncommercial Organizations section. When distributing code, pass along the license or its URL and the following notice.
+
+Required Notice: Copyright (c) 2026 B0 Labs (https://github.com/b0-labs/cmqat)
+
+**Weights.** B0 Labs licenses its rights in the ImageNet and Fashion-MNIST weights and quantization parameters under [Creative Commons Attribution-NonCommercial 4.0 International](WEIGHTS-LICENSE.txt). When sharing them or adaptations, credit B0 Labs, link to the license and indicate changes. Contact B0 Labs for separate commercial licensing.
+
+**Earlier versions.** The [v1.0.0 code](https://github.com/b0-labs/cmqat/blob/v1.0.0/LICENSE) remains available under MIT. Its code license excluded the model weights. The separate weight license covers the identical checkpoints distributed with both releases.
+
+**Other materials.** These grants exclude figures, sample images, the bundled teacher example pairs and third-party rights. The SiT implementation builds on [MeanFlow](https://github.com/zhuyu-cs/MeanFlow) ([license](licenses/MeanFlow.txt)). The Fashion-MNIST U-Net adapts [TorchCFM](https://github.com/atong01/conditional-flow-matching) ([license](licenses/TorchCFM.txt)) and [guided-diffusion](https://github.com/openai/guided-diffusion) ([license](licenses/GuidedDiffusion.txt)). Their original MIT notices remain in [licenses/](licenses/).
